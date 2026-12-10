@@ -1,0 +1,92 @@
+/* VOICE: tenang, malam hari, satu lampu meja
+   IDEA: meja tulis gelap; setiap tulisan adalah selembar kertas di bawah lampu
+   PICTURE: kerucut cahaya hangat dari lampu di rel, kertas bertekstur
+   COLOUR+TYPE: kertas Vélin dalam gelap, tinta hitam, aksen marun; Courier Prime + Inter + Fraunces
+   LAYOUT: kolom kertas 65 karakter di tengah, bar atas berisi tombol bulat putih */
+:root { --maroon: #7b2723; --ui: #1f1b18; --mute: #6f665e; --card: #f3f1ec; --line: #e4dfd6; --cream: #f4ede2; color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { background: #4f463e; color: var(--cream); font: 16px/1.55 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #c9a25a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* meja & tekstur */
+.desk { position: fixed; inset: 0; z-index: -3; }
+.desk-tex { position: fixed; inset: 0; z-index: -2; mix-blend-mode: multiply; opacity: .6; pointer-events: none; }
+.desk-vig { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(10, 8, 6, .4)); }
+
+/* bar atas */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; position: relative; z-index: 5; flex-wrap: wrap; }
+.logo { font: 700 27px/1 "Courier Prime", monospace; color: #fbf7f0; text-decoration: none; letter-spacing: .5px; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 24px; border: 0; background: #fff; color: var(--ui); font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.2); white-space: nowrap; }
+.btn.pri { background: var(--maroon); color: #fff; }
+.btn.ghost { background: transparent; color: var(--cream); box-shadow: inset 0 0 0 1px rgba(244,237,226,.35); }
+.btn.sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.btn:disabled { opacity: .55; cursor: default; }
+@media (max-width: 600px) { .bar { padding: 12px 14px; } .logo { font-size: 22px; } .btn { padding: 0 16px; } }
+
+/* halaman umum */
+.wrap { max-width: 880px; margin: 0 auto; padding: 12px 20px 80px; }
+.h1 { font: 400 clamp(32px, 5vw, 48px)/1.08 "Fraunces", Georgia, serif; margin: 18px 0 6px; color: #fbf7f0; text-wrap: balance; }
+.lead { color: rgba(244,237,226,.75); margin: 0 0 28px; }
+.sect { margin: 40px 0 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sect h2 { font: 600 18px/1.3 "Inter", sans-serif; margin: 0; color: #fbf7f0; }
+.sect span { color: rgba(244,237,226,.6); font-size: 14px; }
+.empty { border: 1px dashed rgba(244,237,226,.3); border-radius: 18px; padding: 26px; color: rgba(244,237,226,.75); text-align: center; }
+
+/* kartu kertas */
+.sheets { display: grid; gap: 16px; }
+.sheet { position: relative; display: block; background: #ebe3d1; color: #211d1a; border-radius: 6px; padding: 22px 24px 18px; text-decoration: none; box-shadow: 0 14px 28px rgba(0,0,0,.32), 0 2px 4px rgba(0,0,0,.2); overflow: hidden; }
+.sheet::before { content: ""; position: absolute; inset: 0; background: var(--tex); mix-blend-mode: multiply; opacity: .45; pointer-events: none; }
+.sheet > * { position: relative; }
+a.sheet { transition: transform .2s; }
+a.sheet:hover { transform: translateY(-2px) rotate(-.2deg); }
+.sheet h3 { font: 700 21px/1.25 "Courier Prime", monospace; margin: 0 0 6px; text-wrap: balance; }
+.sheet p { font: 15px/1.6 "Courier Prime", monospace; margin: 0 0 12px; color: #4a433d; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: #6f665e; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; background: #d9d0bd; color: #3b342e; }
+.badge.pub { background: #2f6b3f; color: #fff; }
+.badge.unl { background: #5d5349; color: #fff; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.acts .btn { box-shadow: inset 0 0 0 1px #d4cab6; background: #f7f2e8; }
+.acts .btn.pri { background: var(--maroon); color: #fff; box-shadow: none; }
+.acts .btn.warn { color: #9b2c22; }
+.tag { font-size: 12px; color: #6f665e; }
+
+/* kartu profil & form */
+.card { background: var(--card); color: var(--ui); border-radius: 22px; padding: 22px 24px; box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+.card h2 { font: 600 17px/1.3 "Inter", sans-serif; margin: 0 0 14px; }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 14px; font-weight: 600; }
+.field small { color: var(--mute); font-size: 13px; }
+.input { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 12px; border: 1px solid #d6cfc3; background: #fff; font-size: 16px; color: var(--ui); }
+textarea.input { min-height: 84px; resize: vertical; }
+.prefix { display: flex; align-items: center; border: 1px solid #d6cfc3; border-radius: 12px; background: #fff; padding-left: 14px; }
+.prefix span { color: var(--mute); }
+.prefix .input { border: 0; padding-left: 2px; }
+.msg { font-size: 14px; margin: 8px 0 0; }
+.msg.err { color: #9b2c22; }
+.msg.ok { color: #2f6b3f; }
+
+/* dialog (di atas editor) */
+.kt-dlg { position: fixed; inset: 0; z-index: 60; background: rgba(20,16,12,.55); display: grid; place-items: center; padding: 16px; overflow-y: auto; }
+.kt-box { background: #fff; color: var(--ui); border-radius: 26px; padding: 28px; max-width: 520px; width: 100%; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+.kt-box h2 { font: 400 30px/1.15 "Fraunces", Georgia, serif; margin: 0 0 6px; }
+.kt-box .sub { color: var(--mute); margin: 0 0 18px; font-size: 15px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.seg label { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+.seg label:has(input:checked) { border: 2px solid var(--ui); padding: 11px 13px; }
+.seg b { display: block; font-size: 15px; }
+.seg small { color: var(--mute); font-size: 13px; line-height: 1.3; display: block; }
+.seg input { margin-top: 3px; accent-color: var(--maroon); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: #efe9df; border-radius: 12px; padding: 3px 10px; font-size: 13px; }
+.linkbox { display: flex; gap: 8px; align-items: center; background: #f3efe7; border-radius: 14px; padding: 8px 8px 8px 14px; margin: 14px 0 4px; }
+.linkbox code { flex: 1; font: 14px "Courier Prime", monospace; overflow-wrap: anywhere; }
+.kt-acts { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 20px; }
+.kt-acts .btn { box-shadow: inset 0 0 0 1px var(--line); }
+.kt-acts .btn.pri { box-shadow: none; }
+@media (max-width: 480px) { .seg { grid-template-columns: 1fr; } .kt-box { padding: 22px; } }
