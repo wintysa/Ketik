@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { createClient as createPlainClient } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/client';
 
 export default function LoginForm({ next, failed }: { next: string; failed: boolean }) {
@@ -13,7 +14,11 @@ export default function LoginForm({ next, failed }: { next: string; failed: bool
   async function sendLink(e: React.FormEvent) {
     e.preventDefault();
     setErr(''); setState('sending');
-    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: redirectTo() } });
+    // Alur "implicit": link di email bisa dibuka di browser/perangkat mana pun.
+    const otp = createPlainClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
+      auth: { flowType: 'implicit', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    });
+    const { error } = await otp.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: redirectTo() } });
     if (error) {
       setState('idle');
       setErr(error.status === 429 ? 'Terlalu banyak permintaan. Tunggu beberapa menit lalu coba lagi.' : 'Gagal mengirim link: ' + error.message);
